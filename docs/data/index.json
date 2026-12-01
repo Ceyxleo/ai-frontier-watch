@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-23T19:18:57-06:00",
+  "updated": "2026-11-30T22:21:02-06:00",
   "weeks": [
     {
       "date": "2026-11-20",
@@ -20,6 +20,16 @@
       "headline_en": "Agent-driven research is shifting to verifiability: running the code beats reading the text.",
       "model": "claude-opus-5-5",
       "generated_at": "2026-11-24T01:18:57+00:00"
+    },
+    {
+      "date": "2026-11-30",
+      "file": "weeks/2026-11-30.json",
+      "status": "ok",
+      "n_items": 9,
+      "headline": "验证成为 agent 工程的新瓶颈：Anthropic Rust 迁移和 Agent-as-a-Verifier 给出具体做法。",
+      "headline_en": "Verification is the new bottleneck for agents: Anthropic's Rust migration and Agent-as-a-Verifier show how to tackle it.",
+      "model": "claude-opus-5-5",
+      "generated_at": "2026-12-01T04:21:02+00:00"
     }
   ],
   "notices": []

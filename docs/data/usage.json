@@ -23,6 +23,18 @@
       "cache_write_tokens": 0,
       "web_searches": 25,
       "cost_usd": 4.2921
+    },
+    {
+      "date": "2026-11-30",
+      "kind": "weekly",
+      "status": "ok",
+      "model": "claude-opus-5-5",
+      "input_tokens": 1164076,
+      "output_tokens": 27657,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 0,
+      "web_searches": 25,
+      "cost_usd": 5.4594
     }
   ]
 }

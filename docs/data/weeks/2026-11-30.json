@@ -1,0 +1,456 @@
+{
+  "date": "2026-11-30",
+  "window": {
+    "from": "2026-11-23",
+    "to": "2026-11-30"
+  },
+  "generated_at": "2026-12-01T04:21:02+00:00",
+  "model": "claude-opus-5-5",
+  "summary": [
+    "验证成为 agent 工程的新瓶颈：Anthropic Rust 迁移和 Agent-as-a-Verifier 给出具体做法。",
+    "Google 全球洪水预报 v2 公开代码、数据和指标；Ai2 发布更轻的随机气候 emulator ACE2.5。",
+    "MCP 新增事件驱动（beta），HF 主张多 agent 系统必须在等预算条件下对照。"
+  ],
+  "items": [
+    {
+      "id": "2026-11-30-07e4d1",
+      "area": "workflow",
+      "title": "Anthropic 用 Claude agent 团队把 Messages API 迁到 Rust",
+      "what": "Claude 约一周写出 Rust 版核心路径。主要工作量在验证：线上流量同时走新旧两套实现（shadow），逐步 checkpoint 对比，把差异打指纹归类，由协调者 agent 分派给 worker agent 修复。另有记忆循环，把犯过的错固化进 CLAUDE.md、lint 和合并检查。",
+      "why": "这是少见的详细工程案例，说明大型迁移的瓶颈在验证而不是写代码；迁移后每请求 CPU 约降 70%。",
+      "relevance": "代码 agent 重构或移植科学模型（如 Fortran 河流汇流模块）、回归验证工作流",
+      "try": "读原文 inner loop / memory loop 两节，然后在小算例上写一个旧版 vs 新版逐时间步、逐变量的 diff 脚本。",
+      "effort": "阅读约 30 分钟；搭脚本约半天，基本无 API 费用",
+      "links": [
+        {
+          "title": "Anthropic: Migrating the Messages API to Rust",
+          "url": "https://www.anthropic.com/research/migrating-api-to-rust"
+        },
+        {
+          "title": "dev.to 解读：测试说 98%，线上说 25%",
+          "url": "https://dev.to/alexr/anthropic-rewrote-its-messages-api-in-rust-the-tests-said-98-production-said-25-58m7"
+        }
+      ],
+      "evidence": "primary",
+      "date_published": "2026-11-25",
+      "tags": [
+        "代码迁移",
+        "验证",
+        "多 agent",
+        "CLAUDE.md"
+      ],
+      "en": {
+        "title": "Anthropic ports the Messages API to Rust with a team of Claude agents",
+        "what": "Claude drafted the core Rust request path in about a week; the real work was proving equivalence. Production traffic was shadowed through both implementations, diffed at step-level checkpoints, and fingerprinted into classes that a coordinator agent assigned to worker agents. A memory loop turned past mistakes into CLAUDE.md rules, lints and merge checks.",
+        "why": "One of the most detailed public cases showing verification, not code generation, is the bottleneck in large migrations; CPU per request dropped about 70%.",
+        "relevance": "Coding agents refactoring or porting scientific models (e.g. Fortran river routing), regression-verification workflows",
+        "try": "Read the inner loop / memory loop sections, then write a step-by-step, per-variable old-vs-new diff script on a small test case.",
+        "effort": "~30 min reading; ~half a day to build the script, near-zero API cost",
+        "tags": [
+          "code migration",
+          "verification",
+          "multi-agent",
+          "CLAUDE.md"
+        ]
+      }
+    },
+    {
+      "id": "2026-11-30-37b5c9",
+      "area": "workflow",
+      "title": "Ai2 访谈 17 位科学家：他们在哪里给 AI agent 划线",
+      "what": "Ai2 访谈自然、应用和社会科学研究者，归纳出科学信任的五个维度：验证、隐私、客观性、问责、透明。受访者希望知道 agent 漏掉了哪些来源、访问了哪些文件，并担心它只检索支持某个假设的文献。",
+      "why": "没有新技术，但把科研 agent 的评测拆成了可以直接操作的检查项。",
+      "relevance": "LLM 文献综述工作流、科研 agent 评测与可审计性",
+      "try": "在自己的文献精读 prompt 里强制输出「被排除或相互矛盾的文献」列表和访问日志。",
+      "effort": "约 15 分钟，免费",
+      "links": [
+        {
+          "title": "Where scientists draw the line on AI agents",
+          "url": "https://huggingface.co/blog/allenai/where-scientists-draw-the-line-on-ai-agents"
+        },
+        {
+          "title": "技术报告（未读）",
+          "url": "https://allenai.org/papers/responsible-ai-survey"
+        }
+      ],
+      "evidence": "primary",
+      "date_published": "2026-11-25",
+      "tags": [
+        "科研信任",
+        "文献综述",
+        "评测"
+      ],
+      "en": {
+        "title": "Ai2 interviews 17 scientists on where they draw the line with AI agents",
+        "what": "Ai2 interviewed natural, applied and social scientists and distilled five dimensions of scientific trust: verification, privacy, objectivity, accountability and transparency. Interviewees want to know which sources an agent missed and which files it touched, and they worry about one-sided retrieval that only supports a hypothesis.",
+        "why": "Qualitative with no new tech, but it turns research-agent evaluation into concrete checklist items.",
+        "relevance": "LLM literature-review workflows, evaluation and auditability of research agents",
+        "try": "Make your literature-reading prompt always output a list of excluded or contradicting papers plus an access log.",
+        "effort": "~15 min, free",
+        "tags": [
+          "scientific trust",
+          "literature review",
+          "evaluation"
+        ]
+      }
+    },
+    {
+      "id": "2026-11-30-fbbd67",
+      "area": "workflow",
+      "title": "Agent-as-a-Verifier：输出可审计「证据证书」的验证器",
+      "what": "几个分工不同的 LLM agent 先在不看结论的情况下抽取声明依赖图，再独立整理验收标准，然后推导出逐条可查的义务，最后输出一份证书而不是一个分数。摘要称在 Terminal-Bench 2.1 上超过 SOTA，并能识别 reward hacking 解（摘要未给具体数字），代码已开源。",
+      "why": "把「验证是瓶颈」落成了一个可以复用的协议。",
+      "relevance": "综述和数据论文的引用核对、科研 agent 结果自动验收",
+      "try": "读方法部分，借用「claim 拆分 + 逐条回原文核对」的结构核对一篇综述的引用。",
+      "effort": "读方法约 1 小时；试接自定义任务约半天",
+      "links": [
+        {
+          "title": "arXiv: Agent-as-a-Verifier",
+          "url": "https://arxiv.org/abs/2611.34132"
+        },
+        {
+          "title": "GitHub: General-Verifier",
+          "url": "https://github.com/sunyxedu/General-Verifier"
+        }
+      ],
+      "evidence": "primary",
+      "date_published": "2026-11-25",
+      "tags": [
+        "验证",
+        "形式化方法",
+        "开源"
+      ],
+      "en": {
+        "title": "Agent-as-a-Verifier: verifiers that issue auditable evidence certificates",
+        "what": "Specialized LLM agents first extract a claim-dependency graph without seeing the conclusion, then independently derive acceptance criteria, then produce checkable obligations, yielding a certificate rather than a score. The abstract reports beating SOTA on Terminal-Bench 2.1 and catching reward-hacking solutions (no numbers in the abstract); code is open.",
+        "why": "Turns 'verification is the bottleneck' into a reusable protocol.",
+        "relevance": "Citation checking for reviews and data papers, automatic acceptance of research-agent outputs",
+        "try": "Read the method section and borrow the claim-split, check-each-against-source structure to audit citations in one review.",
+        "effort": "~1 h reading; ~half a day to plug in a custom task",
+        "tags": [
+          "verification",
+          "formal methods",
+          "open source"
+        ]
+      }
+    },
+    {
+      "id": "2026-11-30-38f82e",
+      "area": "earth",
+      "title": "Google 全球洪水预报 v2 开放代码与数据（OpenHydroNet）",
+      "what": "v2 改用连续的 ME-LSTM，训练数据加入 Caravan，并接入 GraphCast 天气预报。在 1,222 个测试流域上，可靠预报时效有站点流域延长 6 天、无站点流域延长 1 天。归档包括 OpenHydroNet 框架、回报数据和预算好的 NSE/KGE 指标，共约 2 GB。",
+      "why": "业务化全球 AI 径流预报中少见的代码、数据、指标全开放发布，无站点流域效果也单独报告。",
+      "relevance": "无资料流域径流预测、参数区域化、AI 径流与河网汇流耦合",
+      "try": "下载 data.tgz，用 metrics_cache_2.nc 和 basin_attributes.csv 画出无站点流域技巧随流域属性的变化。",
+      "effort": "约 2–3 小时，本地可跑，免费",
+      "links": [
+        {
+          "title": "Zenodo 归档 v2.0.0",
+          "url": "https://zenodo.org/records/24528676"
+        },
+        {
+          "title": "GitHub: flood-forecasting",
+          "url": "https://github.com/google-research/flood-forecasting"
+        },
+        {
+          "title": "GitHub: gmd-v2-paper",
+          "url": "https://github.com/grey-nearing/gmd-v2-paper"
+        }
+      ],
+      "evidence": "primary",
+      "date_published": "2026-11-25",
+      "tags": [
+        "径流预报",
+        "LSTM",
+        "无资料流域",
+        "开放数据"
+      ],
+      "en": {
+        "title": "Google Global Flood Forecasting v2 releases code and data (OpenHydroNet)",
+        "what": "v2 switches to a continuous ME-LSTM, adds Caravan training data and is driven by GraphCast forecasts. Across 1,222 test basins, reliable lead time grows by 6 days for gauged and 1 day for ungauged basins. The ~2 GB archive includes the OpenHydroNet framework, reforecasts and precomputed NSE/KGE metrics.",
+        "why": "A rare fully open (code, data, metrics) operational global AI streamflow system, with ungauged performance reported separately.",
+        "relevance": "Prediction in ungauged basins, regionalization, coupling AI runoff with river routing",
+        "try": "Download data.tgz and plot ungauged-basin skill against basin attributes using metrics_cache_2.nc and basin_attributes.csv.",
+        "effort": "~2–3 h, runs locally, free",
+        "tags": [
+          "streamflow forecasting",
+          "LSTM",
+          "ungauged basins",
+          "open data"
+        ]
+      }
+    },
+    {
+      "id": "2026-11-30-f3eb9f",
+      "area": "earth",
+      "title": "ACE2.5-ERA5：更小、可随机采样、日步长的气候 emulator",
+      "what": "Ai2 在 ACE2 上加入噪声条件化 layer norm 和 CRPS 损失，使模型能随机采样；谱滤波器参数减少两个数量级以上，时间步改为 1 天。高波数降水谱功率保留率从 36% 提到 86%，1000 年积分稳定，推理吞吐是前代 3.2 倍；作者承认全球平均地表温度的年际变率仍未校准好。",
+      "why": "开源、可本地运行的长时间气候 emulator，日步长正好对上陆面和水文模型的驱动频率。",
+      "relevance": "集合气候驱动下的水文和水温模拟、不确定性传播",
+      "try": "先用 4° 日步长 checkpoint 生成一组集合降水，接入汇流模型看不确定性怎么传递。",
+      "effort": "读摘要和局限约 1 小时；GPU 推理不到 1 天",
+      "links": [
+        {
+          "title": "arXiv: ACE2.5-ERA5",
+          "url": "https://arxiv.org/abs/2611.28315"
+        }
+      ],
+      "evidence": "primary",
+      "date_published": "2026-11-20",
+      "tags": [
+        "气候 emulator",
+        "集合预报",
+        "Ai2"
+      ],
+      "en": {
+        "title": "ACE2.5-ERA5: a smaller, stochastic, daily-step climate emulator",
+        "what": "Ai2 adds noise-conditioned layer norm and a CRPS loss to make ACE2 stochastic, cuts spectral filter parameters by over 100x, and moves to a 1-day step. High-wavenumber precipitation power retained rises from 36% to 86%, 1000-year runs stay stable, and throughput is 3.2x the previous model; the authors note that interannual variability of global mean surface temperature is still poorly calibrated.",
+        "why": "An open, locally runnable long-horizon emulator whose daily step matches land-surface and hydrology forcing.",
+        "relevance": "Hydrology and water-temperature modeling under ensemble climate forcing, uncertainty propagation",
+        "try": "Generate an ensemble of daily precipitation with the 4° checkpoint and feed it to a routing model to see how uncertainty propagates.",
+        "effort": "~1 h reading; under a day of GPU inference",
+        "tags": [
+          "climate emulator",
+          "ensembles",
+          "Ai2"
+        ]
+      }
+    },
+    {
+      "id": "2026-11-30-37ce29",
+      "area": "frontier",
+      "title": "MCP 两周年：Events 与 Skills over MCP 进入 beta",
+      "what": "Events 让 agent 可以被外部事件触发，比如收到新邮件或有代码 push。Skills over MCP 让 server 自带「如何使用这个工具」的说明。官方回顾还列出了无状态协议、企业托管授权等第二年的里程碑。",
+      "why": "agent 从「被叫才动」变成可以由事件驱动、长期挂在后台，这是实质性的架构变化。",
+      "relevance": "HPC 作业监控与自动后处理、后台科研 agent",
+      "try": "读 Events 文档，设想一个 HPC 作业状态 server：作业结束时触发 agent 读日志并做后处理。",
+      "effort": "约 30 分钟；beta 阶段不要接进生产",
+      "links": [
+        {
+          "title": "MCP turns two",
+          "url": "https://blog.modelcontextprotocol.io/posts/mcp-turns-two/"
+        },
+        {
+          "title": "MCP Events 文档",
+          "url": "https://modelcontextprotocol.io/extensions/events/overview"
+        },
+        {
+          "title": "Skills over MCP 文档",
+          "url": "https://modelcontextprotocol.io/extensions/skills/overview"
+        }
+      ],
+      "evidence": "primary",
+      "date_published": "2026-11-24",
+      "tags": [
+        "MCP",
+        "事件驱动",
+        "agent 架构"
+      ],
+      "en": {
+        "title": "MCP turns two: Events and Skills over MCP enter beta",
+        "what": "Events let external triggers such as a new email or a code push start an agent; Skills over MCP let a server ship its own instructions for how to use its tools. The anniversary post also recaps year-two milestones such as the stateless protocol and enterprise-managed auth.",
+        "why": "Agents move from 'act only when called' to event-driven background work, a real architectural shift.",
+        "relevance": "HPC job monitoring and automatic post-processing, background research agents",
+        "try": "Read the Events docs and sketch an HPC job-status server that triggers an agent to read logs and post-process when a job ends.",
+        "effort": "~30 min; keep it out of production while in beta",
+        "tags": [
+          "MCP",
+          "event-driven",
+          "agent architecture"
+        ]
+      }
+    },
+    {
+      "id": "2026-11-30-c01600",
+      "area": "frontier",
+      "title": "HF：多 agent swarm 训练与评测，强调等预算对照",
+      "what": "4 个共享同一模型的 agent 用团队奖励做 RL，在可验证的排序题上训练 75 步，成功率从 6.6% 升到 82.3%，每次尝试的 token 减少 37%。文章主张多 agent 系统必须和同 token 预算的基线比较。",
+      "why": "等预算对照是区分真协作收益和单纯堆算力的关键方法。",
+      "relevance": "多 agent 科研流程的评测设计",
+      "try": "读 Did cooperation help 一节，给自己的多 agent 流程加一个单 agent 同预算基线。",
+      "effort": "约 20 分钟；复现训练约 50 美元（2×H200 约 5 小时）",
+      "links": [
+        {
+          "title": "Training swarms",
+          "url": "https://huggingface.co/blog/training-swarms"
+        },
+        {
+          "title": "相关论文（未读）",
+          "url": "https://huggingface.co/papers/2611.08615"
+        }
+      ],
+      "evidence": "primary",
+      "date_published": "2026-11-26",
+      "tags": [
+        "多 agent",
+        "RL",
+        "评测"
+      ],
+      "en": {
+        "title": "Hugging Face on training and evaluating agent swarms at equal budget",
+        "what": "Four agents sharing one model are trained with RL on a team reward over verifiable sorting tasks; after 75 steps success rises from 6.6% to 82.3% while tokens per attempt fall 37%. The post argues multi-agent systems must be compared with baselines at the same token budget.",
+        "why": "Equal-budget comparison is what separates genuine cooperation gains from simply spending more compute.",
+        "relevance": "Evaluation design for multi-agent research pipelines",
+        "try": "Read 'Did cooperation help' and add a single-agent, same-budget baseline to your own multi-agent pipeline.",
+        "effort": "~20 min; reproducing training ~$50 (2×H200, ~5 h)",
+        "tags": [
+          "multi-agent",
+          "RL",
+          "evaluation"
+        ]
+      }
+    },
+    {
+      "id": "2026-11-30-987066",
+      "area": "frontier",
+      "title": "OpenAI：GPT-6 只用推理和代码设计蛋白质，做了湿实验",
+      "what": "OpenAI 称模型不调用专门的生物模型，只靠推理和写代码就设计出蛋白质，部分设计在合作方的实验中能结合目标。官方称之为概念验证，预印本原文尚未找到。",
+      "why": "又一个通用模型用代码替代领域专用模型做科学设计的例子，但目前没有原文数字。",
+      "relevance": "通用模型 + 代码替代领域 emulator 的潜力",
+      "try": "先等预印本出来，再看实验成功率和对照设置。",
+      "effort": "约 10 分钟",
+      "links": [
+        {
+          "title": "OpenAI X 帖子",
+          "url": "https://x.com/OpenAI/status/2125334383490105601"
+        },
+        {
+          "title": "cellcog 解读",
+          "url": "https://cellcog.ai/blog/openai-gpt-6-protein-design/"
+        }
+      ],
+      "evidence": "secondary",
+      "date_published": "2026-11-24",
+      "tags": [
+        "AI for science",
+        "蛋白质设计",
+        "GPT-6"
+      ],
+      "en": {
+        "title": "OpenAI: GPT-6 designs proteins with reasoning and code, tested in the wet lab",
+        "what": "OpenAI says the model designed proteins using only reasoning and code, with no specialized bio models, and some designs bound their targets in a partner's experiments. It is framed as a proof of concept; the preprint itself was not found.",
+        "why": "Another case of a general model plus code standing in for domain-specific models, though no numbers from the paper yet.",
+        "relevance": "How far general models plus code can replace domain emulators",
+        "try": "Wait for the preprint, then check the experimental success rate and the controls.",
+        "effort": "~10 min",
+        "tags": [
+          "AI for science",
+          "protein design",
+          "GPT-6"
+        ]
+      }
+    },
+    {
+      "id": "2026-11-30-b9ab21",
+      "area": "frontier",
+      "title": "GPT-6.2 计费修正：用量上限提前触发",
+      "what": "OpenAI 称 GPT-6.2 发布时少算了用量。修正后，同样的工作量在 Astra 上触及上限快 40%，在 Sol 上快 25%。过去的差额不追收，并给付费用户补一次重置；ChatGPT 的 Chat 和 Work 也开始共用一个用量计量。",
+      "why": "直接影响用 Codex 或 ChatGPT 跑长任务的预算。",
+      "relevance": "科研 agent 长任务的成本规划",
+      "try": "按新上限重新估算本月长任务的用量，必要时把任务分散到多家 coding agent。",
+      "effort": "约 15 分钟",
+      "links": [
+        {
+          "title": "AI Brief 11-27",
+          "url": "https://samonai.substack.com/p/ai-brief-november-27-2026"
+        },
+        {
+          "title": "AI Brief 11-26",
+          "url": "https://samonai.substack.com/p/ai-brief-november-26-2026"
+        }
+      ],
+      "evidence": "secondary",
+      "date_published": "2026-11-25",
+      "tags": [
+        "成本",
+        "OpenAI",
+        "用量"
+      ],
+      "en": {
+        "title": "GPT-6.2 billing fix: usage limits now hit sooner",
+        "what": "OpenAI says GPT-6.2 under-counted usage at launch. After the fix, the same work hits limits 40% sooner on Astra and 25% sooner on Sol. Past usage is not clawed back and paid users get a one-time reset; ChatGPT Chat and Work also start sharing one usage meter.",
+        "why": "Directly changes the budget for long Codex or ChatGPT runs.",
+        "relevance": "Cost planning for long-running research-agent tasks",
+        "try": "Re-estimate this month's long-task usage under the new limits and spread work across coding agents if needed.",
+        "effort": "~15 min",
+        "tags": [
+          "cost",
+          "OpenAI",
+          "usage"
+        ]
+      }
+    }
+  ],
+  "deep_dive": null,
+  "try_this": [
+    {
+      "title": "借 Anthropic 的做法，给模型重构写一个逐步 diff 验证",
+      "steps": "1) 读 Anthropic Rust 迁移原文的 inner loop 和 memory loop 两节；2) 选一个小区域算例，旧版本当 oracle；3) 每个时间步输出关键变量，写脚本找出「第一个出现差异的子程序 + 变量」作为指纹；4) 按指纹归类，交给代码 agent 逐类修复，并把每次犯的错写进 CLAUDE.md。",
+      "cost": "约半天，基本无 API 费用"
+    },
+    {
+      "title": "用 Google Flood v2 指标缓存看无站点流域技巧",
+      "steps": "1) 从 Zenodo 下载 data.tgz（约 2 GB）；2) 用 xarray 读 metrics_cache_2.nc，与 basin_attributes.csv 按流域合并；3) 画无站点流域 NSE 随干旱指数、面积、坡度的变化；4) 记下技巧最差的流域类型。",
+      "cost": "约 2–3 小时，本地运行，免费"
+    }
+  ],
+  "skip": [
+    {
+      "title": "OpenAI 数学「突破」（VP≠VNP、Smale 第九问题）",
+      "reason": "都没有经过同行评议，信息只来自二手汇总，与水文研究无直接关系。"
+    },
+    {
+      "title": "WeatherNext Cyclones 独立评估（GRL）",
+      "reason": "只看到二手综述，GRL 原文发表于窗口外且未核实；等读到原文再收。"
+    },
+    {
+      "title": "LangGraph / LangChain 例行更新",
+      "reason": "只是常规维护版本，没有架构变化。"
+    }
+  ],
+  "watch_next": [
+    "Google Flood v2 的 GMD 论文正文：无站点流域方法细节和 GraphCast 驱动误差",
+    "ACE2.5-ERA5 推理代码文档，以及用它驱动水文和水温模型的可行性",
+    "补查 11 月下旬 arXiv physics.ao-ph 和水文新论文（本周列表是旧缓存，没扫全）"
+  ],
+  "preferences_learned": "",
+  "en": {
+    "summary": [
+      "Verification is the new bottleneck for agents: Anthropic's Rust migration and Agent-as-a-Verifier show how to tackle it.",
+      "Google's flood model v2 opens code, data and metrics; Ai2 ships ACE2.5, a lighter stochastic climate emulator.",
+      "MCP adds event-driven agents (beta), and HF argues multi-agent claims need equal-budget baselines."
+    ],
+    "deep_dive": null,
+    "try_this": [
+      {
+        "title": "Borrow Anthropic's approach: step-by-step diff verification for model refactors",
+        "steps": "1) Read the inner loop and memory loop sections of Anthropic's Rust migration post; 2) pick a small regional test case and treat the old version as the oracle; 3) dump key variables at every timestep and script a fingerprint of 'first diverging subroutine + variable'; 4) group diffs by fingerprint, have a coding agent fix one class at a time, and record each mistake in CLAUDE.md.",
+        "cost": "~half a day, near-zero API cost"
+      },
+      {
+        "title": "Explore ungauged-basin skill with the Google Flood v2 metrics cache",
+        "steps": "1) Download data.tgz (~2 GB) from Zenodo; 2) load metrics_cache_2.nc with xarray and join it to basin_attributes.csv by basin; 3) plot ungauged NSE against aridity, area and slope; 4) note which basin types perform worst.",
+        "cost": "~2–3 h, local, free"
+      }
+    ],
+    "skip": [
+      {
+        "title": "OpenAI math 'breakthroughs' (VP≠VNP, Smale's ninth problem)",
+        "reason": "Not peer reviewed, known only from secondhand roundups, and not directly relevant to hydrology."
+      },
+      {
+        "title": "Independent WeatherNext Cyclones evaluation (GRL)",
+        "reason": "Only a secondhand summary was seen; the GRL paper predates the window and is unverified. Revisit once the original is read."
+      },
+      {
+        "title": "Routine LangGraph / LangChain releases",
+        "reason": "Maintenance releases only, no architectural change."
+      }
+    ],
+    "watch_next": [
+      "The Google Flood v2 GMD paper: ungauged-basin method details and GraphCast-driven error analysis",
+      "ACE2.5-ERA5 inference docs and whether it can drive hydrology and water-temperature models",
+      "Catch up on late-November arXiv physics.ao-ph and hydrology papers (this week's listing was a stale cache)"
+    ]
+  }
+}
