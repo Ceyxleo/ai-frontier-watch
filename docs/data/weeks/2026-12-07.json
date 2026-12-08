@@ -1,0 +1,476 @@
+{
+  "date": "2026-12-07",
+  "window": {
+    "from": "2026-11-30",
+    "to": "2026-12-07"
+  },
+  "generated_at": "2026-12-08T03:17:51+00:00",
+  "model": "claude-opus-5-5",
+  "summary": [
+    "ECMWF 的 AIFS-SUBS 开始实时运行并公开权重，ML 预报延伸到 2–6 周。",
+    "可微分水文模型 δHBV2 在 PNAS 给出全球洪水趋势结论，代码和数据可复现。",
+    "Antigravity 文献技能公布了每篇成本和准确率，科研 agent 工作流可以直接比价。"
+  ],
+  "items": [
+    {
+      "id": "2026-12-07-b57107",
+      "area": "earth",
+      "title": "ECMWF 实时运行次季节 ML 模型 AIFS-SUBS，权重已上 HF",
+      "what": "AIFS-SUBS 由 AIFS-ENS 改造而来，用于 2–6 周集合预报：24 小时步长，约 1° 分辨率，每天 00 UTC 起报 101 个成员。权重已在 Hugging Face 公开。",
+      "why": "这是业务中心首次把开源权重的 ML 模式推到次季节尺度：第 2–6 周技巧与 IFS 相当，MJO 时效长约 8 天，能耗约为 IFS 的 1/200。",
+      "relevance": "次季节水文展望、水库调度强迫、ML 天气模式评估",
+      "try": "先读新闻稿里与 IFS 的对比和两条已知局限，再看 HF 模型卡，确认推理需要的硬件和输入。",
+      "effort": "阅读约 30 分钟，免费；实际推理需要 GPU",
+      "links": [
+        {
+          "title": "ECMWF 新闻稿",
+          "url": "https://www.ecmwf.int/en/about/media-centre/news/2026/aifs-subs-ecmwfs-first-machine-learning-model-sub-seasonal-forecasts"
+        },
+        {
+          "title": "HF 模型权重",
+          "url": "https://huggingface.co/ecmwf/aifs-subs-0.1"
+        },
+        {
+          "title": "方法论文",
+          "url": "https://doi.org/10.48550/arXiv.2607.05100"
+        }
+      ],
+      "evidence": "primary",
+      "date_published": "2026-12-04",
+      "tags": [
+        "次季节预报",
+        "AIFS",
+        "开源权重",
+        "集合预报"
+      ],
+      "en": {
+        "title": "ECMWF puts sub-seasonal ML model AIFS-SUBS into real-time use, weights on HF",
+        "what": "AIFS-SUBS adapts AIFS-ENS for 2–6 week ensemble forecasts: 24 h time step, ~1° resolution, 101 members launched daily at 00 UTC. Weights are public on Hugging Face.",
+        "why": "It is the first open-weight ML model an operational centre has pushed to sub-seasonal range: weeks 2–6 skill on par with IFS, ~8 days longer MJO skill, and ~1/200 of the energy cost.",
+        "relevance": "Sub-seasonal hydrologic outlooks, reservoir-operation forcing, ML weather model evaluation",
+        "try": "Read the press release's IFS comparison and its two stated limitations, then check the HF model card for inference hardware and inputs.",
+        "effort": "~30 min reading, free; inference needs a GPU",
+        "tags": [
+          "sub-seasonal",
+          "AIFS",
+          "open weights",
+          "ensembles"
+        ]
+      }
+    },
+    {
+      "id": "2026-12-07-15eaee",
+      "area": "earth",
+      "title": "PNAS：δHBV2 揭示全球洪水密度变化，单站常漏检",
+      "what": "用可微分模型 δHBV2 加汇流 δMC2 模拟 1980–2020 年日径流，计算 41,683 个流域的洪水密度趋势。结论：约 5 亿人所在地区，典型水文站会漏掉这一变化。",
+      "why": "这是 hybrid AI–物理模型在全球河网尺度给出科学结论的完整范例，Zenodo 上的代码和数据产品可在几分钟内复现全部图。",
+      "relevance": "大尺度河流汇流模拟、洪水极值趋势、可微分水文模型",
+      "try": "按 Zenodo 上的 current_code/README.md 跑 Path A，再拿河段日径流和自己的汇流模型比洪水频率趋势。",
+      "effort": "Path A 约 30 分钟，免费",
+      "links": [
+        {
+          "title": "PNAS 论文",
+          "url": "https://www.pnas.org/doi/10.1073/pnas.2627100123"
+        },
+        {
+          "title": "Penn State 新闻稿",
+          "url": "https://www.psu.edu/news/research/story/flood-patterns-are-changing-water-monitoring-gauges-may-miss-warning-signs"
+        },
+        {
+          "title": "Zenodo 代码与数据",
+          "url": "https://zenodo.org/records/23793325"
+        }
+      ],
+      "evidence": "primary",
+      "date_published": "2026-12-07",
+      "tags": [
+        "可微分水文",
+        "洪水趋势",
+        "可复现",
+        "全球河网"
+      ],
+      "en": {
+        "title": "PNAS: δHBV2 reveals hidden shifts in global flood density that gauges miss",
+        "what": "The differentiable model δHBV2 plus δMC2 routing simulates daily flow for 1980–2020 and computes flood-density trends across 41,683 basins. Where ~500M people live, a typical gauge would miss the change.",
+        "why": "A complete example of hybrid AI–physics modelling producing a global river-network science result, with Zenodo code and data that reproduce every figure in minutes.",
+        "relevance": "Large-scale river routing, flood extreme trends, differentiable hydrology",
+        "try": "Run Path A from current_code/README.md on Zenodo, then compare the reach-level daily flows against your own routing model's flood-frequency trends.",
+        "effort": "Path A ~30 min, free",
+        "tags": [
+          "differentiable hydrology",
+          "flood trends",
+          "reproducible",
+          "global rivers"
+        ]
+      }
+    },
+    {
+      "id": "2026-12-07-946a0b",
+      "area": "earth",
+      "title": "SamudrACE ENSO 过程诊断：耦合 AI 模拟器继承了什么、丢了什么",
+      "what": "用 5 条 500 年控制试验，对比 GFDL-CM4、再分析和 37 个 CMIP6 模式。平均态、反馈和周期都继承了下来，但随机强迫偏弱、ENSO 振幅偏小、振荡过于规则，春季预报障碍也偏强。",
+      "why": "它示范了用反馈、振子和热量收支等过程诊断来检验 AI 模拟器，而不只看统计量。",
+      "relevance": "AI 气候 emulator 验证、地下水和水温 emulator 的过程级评估",
+      "try": "读正文里热量收支诊断那一节，把同样的过程级检验加进自己的 emulator 评估。",
+      "effort": "约 1 小时，免费",
+      "links": [
+        {
+          "title": "arXiv 2612.02784",
+          "url": "https://arxiv.org/abs/2612.02784"
+        }
+      ],
+      "evidence": "primary",
+      "date_published": "2026-12-01",
+      "tags": [
+        "AI 模拟器",
+        "ENSO",
+        "过程诊断"
+      ],
+      "en": {
+        "title": "SamudrACE ENSO diagnostics: what a coupled AI emulator inherits and loses",
+        "what": "Five 500-year control runs are compared with GFDL-CM4, reanalysis and 37 CMIP6 models. Mean state, feedbacks and period carry over, but stochastic forcing is too weak, amplitude too small, oscillations too regular, and the spring barrier too strong.",
+        "why": "It shows how to test AI emulators with process diagnostics (feedbacks, recharge oscillator, heat budgets) rather than statistics alone.",
+        "relevance": "AI climate emulator validation; process-level evaluation of groundwater and water-temperature emulators",
+        "try": "Read the heat-budget diagnostics section and add similar process-level checks to your own emulator evaluation.",
+        "effort": "~1 hour, free",
+        "tags": [
+          "AI emulators",
+          "ENSO",
+          "process diagnostics"
+        ]
+      }
+    },
+    {
+      "id": "2026-12-07-02ab71",
+      "area": "earth",
+      "title": "Genevra：流匹配生成模型产出偏差订正后的气候变率样本",
+      "what": "用 ESM 大集合训练 flow-matching 模型，学习以 CO₂、气溶胶和月份为条件的月温度与降水距平联合分布，再用再分析微调，校正平均态和稀有事件统计。",
+      "why": "样本数不受集合成员数限制，可以大量采样极端年份，用来驱动水文和湖泊模型做风险分析。",
+      "relevance": "气候情景生成、极端事件风险、湖泊和水温模拟的强迫",
+      "try": "先确认正文是否附有代码和数据；如果有，用它生成的样本驱动湖温模型，估计稀有热浪年的极值分布。",
+      "effort": "核实约 20 分钟；试用需数小时",
+      "links": [
+        {
+          "title": "arXiv 2612.02227",
+          "url": "https://arxiv.org/abs/2612.02227"
+        }
+      ],
+      "evidence": "primary",
+      "date_published": "2026-12-01",
+      "tags": [
+        "生成模型",
+        "flow matching",
+        "气候极值"
+      ],
+      "en": {
+        "title": "Genevra: flow-matching generator for bias-corrected climate variability",
+        "what": "A flow-matching model trained on a large ESM ensemble learns the joint distribution of monthly temperature and precipitation anomalies, conditioned on CO₂, aerosols and month, then is fine-tuned on reanalysis to fix mean state and rare-event statistics.",
+        "why": "Sample counts are no longer capped by ensemble size, so extreme years can be drawn in bulk to drive hydrologic and lake models for risk analysis.",
+        "relevance": "Climate scenario generation, extreme-event risk, forcing for lake and water-temperature models",
+        "try": "First check whether the paper ships code and data; if so, drive a lake temperature model with its samples to estimate extremes in rare heatwave years.",
+        "effort": "~20 min to check; several hours to try",
+        "tags": [
+          "generative models",
+          "flow matching",
+          "climate extremes"
+        ]
+      }
+    },
+    {
+      "id": "2026-12-07-879852",
+      "area": "earth",
+      "title": "LSTM 预报田间地下排水流量和地下水位",
+      "what": "用 LSTM 网络在自由排水和控制排水两种条件下，预报农田地下排水流量和地下水位埋深，并评估在现实数据约束下的稳健性。",
+      "why": "规模小，但可以作为地下水响应数据驱动替代模型的田块尺度基线。",
+      "relevance": "地下水 emulator、农田排水建模",
+      "try": "需要田块尺度基线时，花 20 分钟看方法和评估部分。",
+      "effort": "约 20 分钟，免费",
+      "links": [
+        {
+          "title": "arXiv 2612.03060",
+          "url": "https://arxiv.org/abs/2612.03060"
+        }
+      ],
+      "evidence": "secondary",
+      "date_published": "2026-12-02",
+      "tags": [
+        "LSTM",
+        "地下水",
+        "农田排水"
+      ],
+      "en": {
+        "title": "LSTM short-term forecasts of tile drainage and water table depth",
+        "what": "An LSTM network forecasts tile-drain flow and water-table depth under free and controlled drainage, and tests robustness under realistic data constraints.",
+        "why": "Small in scope, but a useful field-scale baseline for data-driven groundwater surrogates.",
+        "relevance": "Groundwater emulators, agricultural drainage modelling",
+        "try": "If you need a field-scale baseline, spend 20 minutes on the methods and evaluation sections.",
+        "effort": "~20 min, free",
+        "tags": [
+          "LSTM",
+          "groundwater",
+          "tile drainage"
+        ]
+      }
+    },
+    {
+      "id": "2026-12-07-6c1f44",
+      "area": "workflow",
+      "title": "Antigravity 科研技能：Dataset Curator 与 Citation Checker",
+      "what": "Dataset Curator 先和用户协商 JSON schema，再派并行 subagent 抽取数据，每个值都附原文片段和位置并做确定性核验：F1 约 0.63–0.65，每篇 $0.38–1.05。Citation Checker 核对参考文献是否存在、是否支持文中说法：precision 90.2%，recall 70.1%。",
+      "why": "本周最能直接用的科研工作流工具，公开了成本和准确率，架构也可以照搬到自己的多 agent 流程。",
+      "relevance": "科研 agent 工作流、全球文献数据整理、引用核验",
+      "try": "从 20–30 篇文献里试抽一个变量（如河床 D50 或 DOC），再和已有人工表对比 recall。",
+      "effort": "约 2 小时，几十美元以内",
+      "links": [
+        {
+          "title": "DeepMind 博客",
+          "url": "https://deepmind.google/blog/scientific-data-curation-citation-verification-with-google-antigravity/"
+        }
+      ],
+      "evidence": "primary",
+      "date_published": "2026-12-01",
+      "tags": [
+        "文献抽取",
+        "引用核验",
+        "多 agent",
+        "溯源"
+      ],
+      "en": {
+        "title": "Antigravity science skills: Dataset Curator and Citation Checker",
+        "what": "Dataset Curator negotiates a JSON schema with the user, fans papers out to parallel subagents, and attaches a verbatim quote and location to every value with deterministic checks: F1 ~0.63–0.65 at $0.38–1.05 per paper. Citation Checker verifies that references exist and support the claims: 90.2% precision, 70.1% recall.",
+        "why": "The most directly usable research-workflow tool this week, with published cost and accuracy and an architecture you can copy into your own multi-agent pipeline.",
+        "relevance": "Research agent workflows, global literature data curation, citation verification",
+        "try": "Pilot one variable (e.g. riverbed D50 or DOC) from 20–30 papers and compare recall against an existing hand-built table.",
+        "effort": "~2 hours, under a few tens of USD",
+        "tags": [
+          "literature extraction",
+          "citation checks",
+          "multi-agent",
+          "provenance"
+        ]
+      }
+    },
+    {
+      "id": "2026-12-07-1c34f8",
+      "area": "workflow",
+      "title": "Claude Science 并入 Claude 主应用，支持 HPC 与 Slurm",
+      "what": "可以装在 HPC 登录节点或云 VM 上，从浏览器连接，作业通过 SSH 提交到 Slurm。Python 和 R kernel 常驻内存，每个产出附带代码、环境和对话记录，流程可存为 skill。据聚合页，12-02 并入网页版和桌面版。",
+      "why": "HPC 原生执行加完整溯源，正好适合在集群上做模型后处理和数据论文图表复现。",
+      "relevance": "HPC 上的科研 agent 工作流、可复现图表",
+      "try": "先确认所在超算是否允许登录节点常驻服务，再拿一个模型输出诊断绘图任务试一试。",
+      "effort": "约 1–2 小时，需要 Claude 订阅",
+      "links": [
+        {
+          "title": "Claude Science 产品页",
+          "url": "https://claude.com/product/claude-science"
+        },
+        {
+          "title": "Releasebot 更新记录",
+          "url": "https://releasebot.io/updates/anthropic/claude"
+        }
+      ],
+      "evidence": "secondary",
+      "date_published": "2026-12-02",
+      "tags": [
+        "Claude Science",
+        "HPC",
+        "溯源",
+        "Slurm"
+      ],
+      "en": {
+        "title": "Claude Science folds into the main Claude app, with HPC and Slurm support",
+        "what": "It installs on an HPC login node or cloud VM and connects from a browser, submitting jobs to Slurm over SSH. Python and R kernels stay live, every output carries its code, environment and chat record, and workflows can be saved as skills. Per an aggregator, it merged into web and desktop on 12-02.",
+        "why": "HPC-native execution plus full provenance fits model post-processing on clusters and reproducing figures for data papers.",
+        "relevance": "Research agent workflows on HPC, reproducible figures",
+        "try": "Check whether your supercomputer allows long-running services on login nodes, then trial it on one model-output diagnostic plotting task.",
+        "effort": "~1–2 hours, requires a Claude subscription",
+        "tags": [
+          "Claude Science",
+          "HPC",
+          "provenance",
+          "Slurm"
+        ]
+      }
+    },
+    {
+      "id": "2026-12-07-622f34",
+      "area": "workflow",
+      "title": "Claude Code v2.1.334–337：git 装插件与目录级 REVIEW.md",
+      "what": "新增 claude mcp add --web（把远程 MCP 加成 connector）、/plugin install 直接接受 git 地址、Interrupt hook，以及 /code-review 读取上级目录的 REVIEW.md。",
+      "why": "属于渐进改进，但对多人共用的大型模型代码库做 agent 代码审查很实用。",
+      "relevance": "coding agent 用于科学模型代码维护",
+      "try": "在汇流模块子目录放一个 REVIEW.md，写明守恒、单位和 MPI 分解等审查要点，再用 /code-review 检查 agent 的改动。",
+      "effort": "约 30 分钟，免费",
+      "links": [
+        {
+          "title": "第三方 changelog 聚合",
+          "url": "https://www.havoptic.com/whats-new/claude-code"
+        }
+      ],
+      "evidence": "secondary",
+      "date_published": "2026-12-04",
+      "tags": [
+        "Claude Code",
+        "代码审查",
+        "MCP"
+      ],
+      "en": {
+        "title": "Claude Code v2.1.334–337: git plugin installs and per-directory REVIEW.md",
+        "what": "Adds claude mcp add --web (register a remote MCP server as a connector), /plugin install from a git URL, an Interrupt hook, and /code-review reading REVIEW.md from parent directories.",
+        "why": "Incremental, but handy for agent code review on large shared model codebases.",
+        "relevance": "Coding agents for scientific model code maintenance",
+        "try": "Put a REVIEW.md in the routing module's subdirectory listing conservation, units and MPI decomposition checks, then run /code-review on agent changes.",
+        "effort": "~30 min, free",
+        "tags": [
+          "Claude Code",
+          "code review",
+          "MCP"
+        ]
+      }
+    },
+    {
+      "id": "2026-12-07-326736",
+      "area": "frontier",
+      "title": "Anthropic 公开预训练 loss 曲线，讨论前沿进展的配速指标",
+      "what": "Jared Kaplan 回应 OpenAI 的 loss 趋势文章，并排给出两家的 loss 曲线和内部能力指数 AECI。文章指出大规模 RL 大幅提升了能力，但 loss 几乎不变，并提到今年多数 Claude 模型训练算力低于 1e26 FLOPs。",
+      "why": "难得的实验室一手数据，帮助区分来自 RL 和后训练的真实跃迁与单纯的规模扩张。",
+      "relevance": "前沿模型能力评估、AI 治理指标",
+      "try": "花 20 分钟读 Loss and ECI trends 一节，作为解读后续模型发布的框架。",
+      "effort": "约 20 分钟，免费",
+      "links": [
+        {
+          "title": "Anthropic 研究文章",
+          "url": "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier"
+        }
+      ],
+      "evidence": "primary",
+      "date_published": "2026-12-04",
+      "tags": [
+        "scaling",
+        "RL",
+        "能力评估"
+      ],
+      "en": {
+        "title": "Anthropic publishes pretraining loss curves and debates pacing metrics",
+        "what": "Jared Kaplan responds to OpenAI's loss-trend post, showing both labs' loss curves side by side with Anthropic's internal capability index (AECI). Large-scale RL raised capability sharply while loss barely moved, and most Claude models this year used under 1e26 training FLOPs.",
+        "why": "Rare first-hand lab data that helps separate real jumps from RL and post-training from plain scaling.",
+        "relevance": "Frontier capability evaluation, AI governance metrics",
+        "try": "Read the 'Loss and ECI trends' section in 20 minutes and use it as a lens for upcoming releases.",
+        "effort": "~20 min, free",
+        "tags": [
+          "scaling",
+          "RL",
+          "capability evals"
+        ]
+      }
+    },
+    {
+      "id": "2026-12-07-944d24",
+      "area": "frontier",
+      "title": "Claude Managed Agents 登陆 Bedrock，AI Factories 支持本地部署",
+      "what": "Anthropic 的托管 agent harness（规划、工具调用、跨会话 memory store）以预览形式上线 Amazon Bedrock。AI Factories 让 Claude 运行在客户自有机房、由 AWS 运维的硬件上。",
+      "why": "对有数据驻留要求的科研机构，本地前沿模型加长任务 agent 开始变得可行。",
+      "relevance": "科研机构 agent 基础设施、数据驻留合规",
+      "try": "如果机构的 AWS 账号能开通预览，评估 memory store 能否支撑跨天的模型调参任务。",
+      "effort": "目前仅需关注；试用视账号权限而定",
+      "links": [
+        {
+          "title": "PPC Land 报道",
+          "url": "https://ppc.land/aws-puts-claude-inside-customers-own-data-centres/"
+        }
+      ],
+      "evidence": "secondary",
+      "date_published": "2026-12-02",
+      "tags": [
+        "Managed Agents",
+        "Bedrock",
+        "本地部署"
+      ],
+      "en": {
+        "title": "Claude Managed Agents arrive on Bedrock; on-prem via AWS AI Factories",
+        "what": "Anthropic's hosted agent harness (planning, tool use, cross-session memory store) is in preview on Amazon Bedrock. AI Factories run Claude on AWS-operated hardware inside customers' own data centres.",
+        "why": "For research institutions with data-residency rules, on-prem frontier models plus long-running agents are becoming realistic.",
+        "relevance": "Agent infrastructure for research institutions, data-residency compliance",
+        "try": "If your institution's AWS account can join the preview, test whether the memory store can carry multi-day model-calibration tasks.",
+        "effort": "Watch for now; trial depends on account access",
+        "tags": [
+          "Managed Agents",
+          "Bedrock",
+          "on-prem"
+        ]
+      }
+    }
+  ],
+  "deep_dive": null,
+  "try_this": [
+    {
+      "title": "复现 PNAS 全球洪水密度结果（Path A）",
+      "steps": "1）从 Zenodo 记录 23793325 下载代码和 GeoPackage；2）建一个 Python 环境并装上 geopandas；3）按 current_code/README.md 跑 Path A，重现主图；4）选几个你熟悉的流域，读出趋势类别和单站一致率字段，和自己的模拟或观测对照。",
+      "cost": "约 30–60 分钟，免费"
+    },
+    {
+      "title": "用 Antigravity Dataset Curator 试抽一个文献变量",
+      "steps": "1）选一个变量（如河床 D50 或 DOC 浓度），在 schema 里写明单位和站点坐标；2）准备 20–30 篇开放获取文献；3）运行 Dataset Curator，抽查附带的原文片段；4）和已有的人工表对比 recall，评估它能否胜任初筛。",
+      "cost": "约 2 小时，$10–30"
+    }
+  ],
+  "skip": [
+    {
+      "title": "Envision「天机」夺冠新闻",
+      "reason": "比赛结果是 10-30 公布的，不在本周；报道偏商业宣传，没有技术细节。"
+    },
+    {
+      "title": "开源模型本周上新列表（DeepSeek V4.1 Flash、Qwen4 35B A3B、GLM-5.4）",
+      "reason": "只有聚合站条目，没有官方模型卡和评测，等核实后再看。"
+    },
+    {
+      "title": "CellGemma 与 LangGraph 1.2.25",
+      "reason": "前者是单细胞生物模型，和地学关系弱；后者只是维护性版本。"
+    }
+  ],
+  "watch_next": [
+    "AIFS-SUBS 回算数据何时公开，第 5–6 周冷漂移能否在新版本中修正",
+    "AGU 2026 秋季会议上 AI 水文与 emulator 专场的代码和数据发布",
+    "Genevra 是否开源代码；PNAS 正文里 δHBV2 的验证方式"
+  ],
+  "preferences_learned": "",
+  "en": {
+    "summary": [
+      "ECMWF's AIFS-SUBS is live with open weights, taking ML forecasts out to 2–6 weeks.",
+      "Differentiable model δHBV2 delivers a global flood-trend finding in PNAS, with reproducible code and data.",
+      "Antigravity's literature skills publish per-paper cost and accuracy, so research agent workflows can be priced."
+    ],
+    "deep_dive": null,
+    "try_this": [
+      {
+        "title": "Reproduce the PNAS global flood-density results (Path A)",
+        "steps": "1) Download the code and GeoPackage from Zenodo record 23793325; 2) set up a Python environment with geopandas; 3) follow current_code/README.md to run Path A and regenerate the main figures; 4) pick a few basins you know, read the trend-class and single-gauge agreement fields, and compare with your own simulations or observations.",
+        "cost": "~30–60 min, free"
+      },
+      {
+        "title": "Pilot Antigravity Dataset Curator on one literature variable",
+        "steps": "1) Pick a variable (e.g. riverbed D50 or DOC) and put units and site coordinates in the schema; 2) gather 20–30 open-access papers; 3) run Dataset Curator and spot-check the attached source quotes; 4) compare recall against an existing hand-built table to judge whether it works as a first-pass screen.",
+        "cost": "~2 hours, $10–30"
+      }
+    ],
+    "skip": [
+      {
+        "title": "Envision 'Tianji' competition-win news",
+        "reason": "Results came out on 10-30, outside this week; the coverage is promotional with no technical detail."
+      },
+      {
+        "title": "This week's open-weight model list (DeepSeek V4.1 Flash, Qwen4 35B A3B, GLM-5.4)",
+        "reason": "Aggregator entries only, with no official model cards or evals; revisit once verified."
+      },
+      {
+        "title": "CellGemma and LangGraph 1.2.25",
+        "reason": "The first is a single-cell biology model with little geoscience relevance; the second is a maintenance release."
+      }
+    ],
+    "watch_next": [
+      "When AIFS-SUBS hindcasts are released, and whether a new version fixes the week 5–6 cold drift",
+      "Code and data released at AGU 2026 Fall Meeting AI-hydrology and emulator sessions",
+      "Whether Genevra releases code; how the PNAS paper validates δHBV2"
+    ]
+  }
+}

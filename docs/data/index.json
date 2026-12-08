@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-30T22:21:02-06:00",
+  "updated": "2026-12-07T21:17:51-06:00",
   "weeks": [
     {
       "date": "2026-11-20",
@@ -30,6 +30,16 @@
       "headline_en": "Verification is the new bottleneck for agents: Anthropic's Rust migration and Agent-as-a-Verifier show how to tackle it.",
       "model": "claude-opus-5-5",
       "generated_at": "2026-12-01T04:21:02+00:00"
+    },
+    {
+      "date": "2026-12-07",
+      "file": "weeks/2026-12-07.json",
+      "status": "ok",
+      "n_items": 10,
+      "headline": "ECMWF 的 AIFS-SUBS 开始实时运行并公开权重，ML 预报延伸到 2–6 周。",
+      "headline_en": "ECMWF's AIFS-SUBS is live with open weights, taking ML forecasts out to 2–6 weeks.",
+      "model": "claude-opus-5-5",
+      "generated_at": "2026-12-08T03:17:51+00:00"
     }
   ],
   "notices": []
